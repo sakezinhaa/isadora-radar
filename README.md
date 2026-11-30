@@ -45,13 +45,17 @@ O instalador copia para `~/.config/omarchy/plugins/community.isadora-radar/` e h
 
 O widget aparece na seção direita da barra como um pequeno ícone de globo. Clique nele para abrir o painel na aba **Mundo**; use as abas **Lives** e **Clipes** para navegar separadamente. Para reposicionar, use a interface de layout de widgets do Omarchy. O shell normalmente recarrega arquivos locais; se não, rode `omarchy restart shell`.
 
-O instalador habilita `isadora-radar.service` no systemd do usuário para iniciar no login. O serviço Quickshell separado só apresenta as notificações visuais. Assim, reiniciar o shell não cria monitores duplicados. Para o vidro fosco, o instalador registra uma regra `blur` somente para o namespace `isadora-radar-notification` no módulo pessoal do Hyprland (`~/.config/hypr/isadora-radar.lua`); a desinstalação remove essa regra e sua referência.
+O instalador habilita `isadora-radar.service` no systemd do usuário para iniciar no login. O serviço Quickshell separado só apresenta as notificações visuais. Assim, reiniciar o shell não cria monitores duplicados.
+
+O blur personalizado do Hyprland é **opcional**. Durante a instalação, o script pergunta se você quer habilitá-lo; a resposta padrão é **não**. Se responder não, nenhum arquivo em `~/.config/hypr/` é alterado. Em instalações sem terminal interativo, o blur também fica desabilitado por padrão; para consentir explicitamente em automações, use `ISADORA_ENABLE_HYPR_BLUR=yes ./scripts/install.sh`.
+
+Se responder sim, o instalador cria `~/.config/hypr/isadora-radar.lua` apenas quando esse caminho ainda não existe e acrescenta um bloco marcado em `hyprland.lua` somente se a referência ainda não estiver presente. Antes de editar `hyprland.lua`, salva uma cópia com data em `~/.local/state/isadora-radar/hyprland-backups/`. Nunca substitui um módulo existente que não tenha o marcador do Isadora Radar. A desinstalação remove somente o bloco marcado pelo instalador (ou o par exato de linhas criado por versões antigas), cria backup antes da edição e preserva referências ou módulos ainda usados por linhas não gerenciadas.
 
 ## Atualizar, remover e diagnosticar
 
 - Atualização pelo repositório instalado: `omarchy plugin update community.isadora-radar`.
 - Atualização de checkout local: executar `./scripts/install.sh` novamente; a versão anterior é preservada como backup.
-- Remover plugin: `./scripts/uninstall.sh`. O estado e configurações ficam em `~/.local/state/isadora-radar/`.
+- Remover plugin: `./scripts/uninstall.sh`. O estado, configurações e backups do Hyprland ficam em `~/.local/state/isadora-radar/`.
 - Diagnóstico: entre no diretório do plugin e execute `./scripts/diagnostics.sh`; veja logs do monitor com `journalctl --user -u isadora-radar.service -f` e do painel com `journalctl --user -b | rg 'community.isadora-radar|quickshell'`.
 - Recuperação: desabilite com `omarchy plugin disable community.isadora-radar`, remova o backup defeituoso se necessário, restaure o diretório anterior e reinicie `omarchy restart shell`.
 
