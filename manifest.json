@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "community.isadora-radar",
+  "name": "Isadora Radar",
+  "version": "1.0.0",
+  "author": "sake misushi",
+  "license": "MIT",
+  "description": "Lives, vídeos e alertas da IsadoraGameOver no Omarchy.",
+  "kinds": [
+    "service",
+    "bar-widget"
+  ],
+  "keepLoaded": true,
+  "entryPoints": {
+    "service": "services/MonitorService.qml",
+    "barWidget": "BarWidget.qml"
+  },
+  "barWidget": {
+    "displayName": "Isadora Radar",
+    "description": "Acompanhe lives e vídeos da IsadoraGameOver.",
+    "category": "Media",
+    "defaultSection": "right",
+    "allowMultiple": false
+  }
+}

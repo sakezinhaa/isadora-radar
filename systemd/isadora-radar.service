@@ -1,0 +1,21 @@
+[Unit]
+Description=Isadora Radar YouTube monitor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=%h/.config/omarchy/plugins/community.isadora-radar
+ExecStart=/usr/bin/python3 -m backend.monitor
+Environment=PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=10
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=%h/.local/state/isadora-radar
+UMask=0077
+
+[Install]
+WantedBy=default.target
